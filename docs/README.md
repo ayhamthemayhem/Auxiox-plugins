@@ -48,7 +48,7 @@ Each module page has a "Design notes" section on the choices its code makes.
 |---|---|
 | [porting.md](porting.md) | Taking the plugins to VST3 / AU / CLAP with the same sound: wrap the plugin class, what must match, identities |
 | [sound-reference.md](sound-reference.md) | The reference renders and the null test that proves a port, or a DSP change, keeps the sound |
-| [releasing.md](releasing.md) | Releases: tags, the pipeline, the release files, `release.json` for the website, the public export |
+| [releasing.md](releasing.md) | Releases: tags, the pipeline, the release files, `release.json` for the website, the check before every push |
 
 ## From the SDK
 

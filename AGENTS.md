@@ -6,7 +6,7 @@ This repository is the `plugins/` folder of an [MPC Plugin SDK](https://github.c
 
 - `Adept/`, `Athanor/`, `Azoth/`, `Calcinator/`: one SDK project each. `AuxioxModules/`: the shared DSP, parameter bindings, skin kit and tests.
 - `docs/README.md` is the documentation index. Each plugin has a full spec in `docs/plugins/`, and each module one in `docs/dsp/`.
-- `DESIGN.md` holds the screen rules and `PRODUCT.md` the brief. The maintainers' private repository also has notes that are not public: `SUITE-PLAN.md` (the plan and its decisions), `NEXT-SESSION.md` (the session log), `DESKTOP-PLAN.md` (the desktop plan) and `.impeccable/` (the design tool's files). When they are present, read `NEXT-SESSION.md` first when resuming work.
+- `DESIGN.md` holds the screen rules and `PRODUCT.md` the brief. Maintainers may keep private notes in their checkout, ignored through `.git/info/exclude` and never committed: `SUITE-PLAN.md` (the plan and its decisions), `NEXT-SESSION.md` (the session log), `DESKTOP-PLAN.md` (the desktop plan) and `.impeccable/` (the design tool's files). When they are present, read `NEXT-SESSION.md` first when resuming work.
 - `desktop/` is the desktop build (JUCE: VST3, AU, Standalone). It compiles each plugin's class and `AuxioxModules/` unchanged; never put DSP there. After a sound change, also run `ctest --preset mac` in `desktop/`.
 
 ## Rules
@@ -20,4 +20,4 @@ This repository is the `plugins/` folder of an [MPC Plugin SDK](https://github.c
 - **Keep the docs true:** when a parameter, program, chain or screen changes, update the plugin's spec in `docs/plugins/` and the module's page in `docs/dsp/` in the same change.
 - **Installs:** never install on an MPC (or on the studio Mac, `desktop/tools/deploy.py`) unless the user asks for that install, as the SDK's `AGENTS.md` says.
 - **Releases** ([docs/releasing.md](docs/releasing.md)): one tag per plugin version, `<Plugin>-v<version>`, matching `plugin.json`; the changelog entry in the plugin's README is the release note. Tag and push only when the user asks.
-- **Public and private:** this repository is the maintainers' workshop; the files in `.publicignore` (working notes, the design tool's folder) never go public. Public material must pass `tools/release/export_public.py <dir> --check`: no device addresses, host or user names, private paths, third-party product names, or references to design documents that are not in the repository. In the public repository those files are absent; skip what refers to them.
+- **Public repository:** this repository is public. Never commit the maintainers' private notes (above) or anything that names their devices, hosts or private paths, a third-party product, or design documents outside the project. Run `tools/release/check_public.py` before pushing (`--install-hook` makes git run it on every push).

@@ -80,7 +80,7 @@ cmake --preset mac && cmake --build --preset mac-release && ctest --preset mac
 | `desktop/` | The desktop build (JUCE: VST3, AU, Standalone) and its tests, tools and screenshots: [desktop/README.md](desktop/README.md) |
 | `docs/` | Specifications and guides: [docs/README.md](docs/README.md) |
 | `reference/` | Manifests of the reference renders (the WAVs are regenerated, not committed) |
-| `tools/` | `check_all.sh` (build and test everything), `reference/` (reference renders and the null test), `release/` (release builds, `release.json`, the public export) |
+| `tools/` | `check_all.sh` (build and test everything), `reference/` (reference renders and the null test), `release/` (release builds, `release.json`, `check_public.py` before every push) |
 | `.github/workflows/release.yml` | The release pipeline |
 | `DESIGN.md`, `PRODUCT.md` | The suite's design rules and product brief |
 | `AGENTS.md`, `CLAUDE.md` | Rules for AI coding agents working in this repository (with the SDK's own `AGENTS.md` and skills) |

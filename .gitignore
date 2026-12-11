@@ -9,9 +9,6 @@ desktop/.deps/
 # only their manifests are committed
 reference/**/*.wav
 
-# Device captures from design reviews (~180 MB of screenshots; kept locally)
-.impeccable/review/
-
 # SDK placeholder (this folder is the SDK's plugins/ folder)
 .gitkeep
 

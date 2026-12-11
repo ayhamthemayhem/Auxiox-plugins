@@ -97,13 +97,13 @@ The machine-readable record of a release. A website or tool lists releases with 
 | `assets[]` | One per download: platform key and label, formats, requirements, size in bytes, SHA-256, direct download URL |
 | `mpcSampleKnobs` | Plugin-specific: the MPC Sample's Knob FX labels |
 
-## The public repository
+## Before you push
 
-This repository is the private workshop: it also holds working notes and the design tool's folder, listed in `.publicignore`. The public repository is an export of it:
+This repository is public. Maintainers may keep private notes in their own checkout (session logs, plans, design-review material); they list them in their clone's `.git/info/exclude`, so git never sees them. The safety net is [`tools/release/check_public.py`](../tools/release/check_public.py):
 
 ```sh
-python3 tools/release/export_public.py <public repository working copy> --check   # scan only
-python3 tools/release/export_public.py <public repository working copy>           # write
+python3 tools/release/check_public.py                  # scan what git tracks or has staged
+python3 tools/release/check_public.py --install-hook   # once per clone: run it before every push
 ```
 
-The exporter copies every tracked file except the private ones, turns links to private files into plain text, and refuses to write anything while a public file contains a LAN address, a host or user name, a private path, a third-party product name, or a reference to material that is not part of the project. Then commit in the public repository and push; releases are tagged and built there, so the website's download links point at the public repository.
+It fails when a tracked file is one of the private notes, when a tracked text file contains a LAN address, a host or user name, a home path, a third-party product name or a reference to design documents outside the project, or when a Markdown link points at a file that is not in the repository. With the hook installed, such a push is refused before anything leaves the computer.
