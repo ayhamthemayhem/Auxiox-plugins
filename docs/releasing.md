@@ -24,7 +24,7 @@ The tag starts [`.github/workflows/release.yml`](../.github/workflows/release.ym
 | `desktop-windows` | Windows | Prepared, opt-in, not yet released: the cores' build and test |
 | `release` | Linux | Per plugin: `release.json` and `SHA256SUMS.txt` ([`tools/release/suite.py`](../tools/release/suite.py)), then the GitHub release with the changelog entry as notes. A version that already has a release is skipped |
 
-Nothing is published if a test fails. The same scripts run on a Mac: `tools/release/build_mpc.sh dist Athanor` and `tools/release/build_desktop_macos.sh dist Athanor` (from this folder, inside an SDK checkout) write the same zips into `dist/`.
+Nothing is published if a test fails. The module tests' CPU-time budgets are calibrated on a maintainer's Mac; on GitHub's shared machines they are reported, not enforced (`AUXIOX_CPU_ADVISORY`, see `AuxioxModules/tests/cpu_budget.h`), so run `tools/check_all.sh` locally before a release. The same scripts run on a Mac: `tools/release/build_mpc.sh dist Athanor` and `tools/release/build_desktop_macos.sh dist Athanor` (from this folder, inside an SDK checkout) write the same zips into `dist/`.
 
 ### macOS signing
 

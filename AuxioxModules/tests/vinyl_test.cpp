@@ -16,6 +16,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "cpu_budget.h"
 
 namespace {
 
@@ -1029,8 +1030,8 @@ void testCpu()
         nw = std::fmin(nw, nsPerFrame(w, 48000.0, true));
         no = std::fmin(no, nsPerFrame(off, 48000.0, false));
     }
-    check(nd <= 150.0, "CPU at defaults (module on) <= 150 ns / frame", "%.1f ns at 48 kHz, %.1f ns at 44.1 kHz", nd, nd44);
-    check(nw <= 150.0, "CPU worst case <= 150 ns / frame",
+    check(cpuBudget(nd <= 150.0), "CPU at defaults (module on) <= 150 ns / frame", "%.1f ns at 48 kHz, %.1f ns at 44.1 kHz", nd, nd44);
+    check(cpuBudget(nw <= 150.0), "CPU worst case <= 150 ns / frame",
           "%.1f ns (DJ / DJ / spherical, tonearm 100, noise / crackle / density 100, wow / flutter +50, drive 100, stop line running)", nw);
     note("module off (latency-delayed bypass): %.1f ns / frame", no);
 }

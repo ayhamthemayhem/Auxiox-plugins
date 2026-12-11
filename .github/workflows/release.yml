@@ -65,6 +65,8 @@ jobs:
   mpc:
     needs: plan
     runs-on: macos-26
+    env:
+      AUXIOX_CPU_ADVISORY: "1"   # the module tests' CPU budgets are for a maintainer's Mac, not shared runners
     steps:
       - name: Check out the MPC Plugin SDK
         uses: actions/checkout@v7

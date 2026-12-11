@@ -21,6 +21,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "cpu_budget.h"
 
 using namespace auxiox;
 namespace ed = auxiox::enh_detail;
@@ -1041,7 +1042,7 @@ int main()
         });
         EnhancerSettings off;
         const double tOff = cpuNs(off, 10.0, [](Enhancer&, int) {});
-        check(tDef <= 150.0 && tTwo <= 150.0 && tFull <= 150.0 && tWorst <= 150.0, "CPU ns per stereo frame (44.1 kHz, 256-frame blocks, this machine)",
+        check(cpuBudget(tDef <= 150.0 && tTwo <= 150.0 && tFull <= 150.0 && tWorst <= 150.0), "CPU ns per stereo frame (44.1 kHz, 256-frame blocks, this machine)",
               fmt("defaults %.1f, two bands on %.1f, all bands on %.1f", tDef, tTwo, tFull) + fmt(", worst (all moving) %.1f, off %.2f", tWorst, tOff));
     }
 

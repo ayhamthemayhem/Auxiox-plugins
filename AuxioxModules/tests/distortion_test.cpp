@@ -25,6 +25,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "cpu_budget.h"
 
 using namespace auxiox;
 namespace dp = auxiox::distortion_params;
@@ -1043,7 +1044,7 @@ void partD()
         DistortionSettings off;
         const double c0 = cpu(def), c1 = cpu(hq), c2 = cpu(worstNoHq), c3 = cpu(worst), c4 = cpu(mid), c5 = cpu(off);
         const double c6 = cpu(worst, 96000.0);
-        check(c3 <= 150.0, "CPU (ns per stereo frame, this computer, -O2): worst case <= 150",
+        check(cpuBudget(c3 <= 150.0), "CPU (ns per stereo frame, this computer, -O2): worst case <= 150",
               fmt("defaults %.1f, HQ %.1f, worst no-HQ %.1f, worst HQ %.1f, Mid+HQ %.1f, off %.1f, worst HQ @96k %.1f", c0, c1, c2, c3, c4, c5, c6));
         // rebuild cost: a Character change spreads its table over frames
         Rig r(44100, def);
@@ -1056,7 +1057,7 @@ void partD()
             r.block(L.data(), R.data(), 512);
             maxBlock = std::max(maxBlock, std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() * 1e9 / 512.0);
         }
-        check(maxBlock < 400.0, "CPU: Character changes every 20 blocks stay cheap (curve rebuild + cross-fade)",
+        check(cpuBudget(maxBlock < 400.0), "CPU: Character changes every 20 blocks stay cheap (curve rebuild + cross-fade)",
               fmt("worst block %.0f ns/frame", maxBlock));
     }
 }

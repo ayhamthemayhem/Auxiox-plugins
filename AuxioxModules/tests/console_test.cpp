@@ -21,6 +21,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "cpu_budget.h"
 
 using namespace auxiox;
 
@@ -874,8 +875,8 @@ void testCpu()
     std::printf("      CPU ns / stereo frame (44.1 kHz, Apple M4 -O2): defaults %.1f | sat Off %.1f | all on A %.1f"
                 " | all on B %.1f | Side mode %.1f | automation + A<->B crossfades %.1f\n",
                 def, satOff, wA, wB, wMs, autom);
-    check(def <= 150.0, "CPU at defaults <= 150 ns / stereo frame", "%.1f ns", def);
-    check(worst <= 150.0, "CPU worst steady case <= 150 ns", "%.1f ns (model A, all EQ bands, Gain 100)", worst);
+    check(cpuBudget(def <= 150.0), "CPU at defaults <= 150 ns / stereo frame", "%.1f ns", def);
+    check(cpuBudget(worst <= 150.0), "CPU worst steady case <= 150 ns", "%.1f ns (model A, all EQ bands, Gain 100)", worst);
 }
 
 } // namespace
