@@ -192,6 +192,14 @@ The modules' parameters follow in chain order: DISTORT (#10–#52), CONSOLE (#53
 
 Patina's programs, without the echo, enhancer and filter (Lo-Fi Radio's band now comes from CONSOLE's post-EQ).
 
+## Release notes
+
+What changed for players, version by version (the release pages on GitHub carry these notes; the detailed development log is under [Status](#status)).
+
+### 1.4.1
+
+First public release, and the first for desktop DAWs: VST3, AU and a standalone app on macOS, with the MPC's own screens and the same sound as the MPC build.
+
 ## Build and test
 
 ```

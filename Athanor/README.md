@@ -168,6 +168,14 @@ Parameter order, ids and names are permanent once Athanor ships (projects store 
 | 5 | Plate Only | A 1.6 s plate with a short pre-delay. |
 | 6 | Long Plate | An 8 s plate, filtered and chorused. |
 
+## Release notes
+
+What changed for players, version by version (the release pages on GitHub carry these notes; the detailed development log is under [Status](#status)).
+
+### 1.4.2
+
+First public release, and the first for desktop DAWs: VST3, AU and a standalone app on macOS, with the MPC's own screens and the same sound as the MPC build. Program 4 is now called Tape Echoes (same settings and sound).
+
 ## Build and test
 
 ```

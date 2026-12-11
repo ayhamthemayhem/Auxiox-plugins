@@ -170,6 +170,14 @@ Parameter order, ids and names are permanent once Azoth ships (projects store th
 
 The SHAPER settings come from Punchline's drum programs, the HARMONICS ones from DENSIFY's original programs.
 
+## Release notes
+
+What changed for players, version by version (the release pages on GitHub carry these notes; the detailed development log is under [Status](#status)).
+
+### 1.4.1
+
+First public release, and the first for desktop DAWs: VST3, AU and a standalone app on macOS, with the MPC's own screens and the same sound as the MPC build.
+
 ## Build and test
 
 ```

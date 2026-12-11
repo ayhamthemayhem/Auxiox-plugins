@@ -4,7 +4,8 @@
     suite.py plugins                      the suite's plugins, one per line
     suite.py version <Name>               the plugin's version (plugin.json)
     suite.py check-tag <tag>              "<Name>-v<version>": exit 1 unless it names a plugin at that version
-    suite.py notes <Name>                 release notes: the version's changelog entry from the plugin's README
+    suite.py notes <Name>                 what's new in the current version (the README's "Release notes")
+    suite.py body <Name> [--notarised]    the GitHub release page: summary, what's new, downloads, install
     suite.py manifest <Name> <tag> <repo> <assets dir>
                                           writes <assets dir>/release.json and SHA256SUMS.txt for a release
 
@@ -43,14 +44,60 @@ def manifest_of(name):
         return json.load(f)
 
 
+def summary(m):
+    """plugin.json's description, which the MPC shows, as a release summary for every platform."""
+    return re.sub(r" for the MPC\.", ".", m.get("description", ""), count=1)
+
+
 def notes(name):
-    """The README's changelog entry for the current version ("- **1.4.2 (date)...:** text"), unwrapped."""
+    """What changed in the current version, for players: the README's "## Release notes" → "### <version>"
+    text. Release notes are written for the people who download the plugin; the "Status" changelog below
+    them is the development log and is not used here. A version without its own notes fails the release."""
     version = manifest_of(name)["version"]
     with open(os.path.join(SUITE, name, "README.md"), encoding="utf-8") as f:
         text = f.read()
-    m = re.search(r"^- \*\*%s\b.*$" % re.escape(version), text, re.M)
-    entry = m.group(0)[2:] if m else "%s %s." % (name, version)
-    return entry
+    section = re.search(r"^## Release notes\n(.*?)(?=^## )", text, re.M | re.S)
+    entry = section and re.search(r"^### %s\s*\n(.*?)(?=^### |\Z)" % re.escape(version), section.group(1), re.M | re.S)
+    if not entry or not entry.group(1).strip():
+        sys.exit("suite.py: %s/README.md has no \"### %s\" under \"## Release notes\": write the release notes first" % (name, version))
+    return entry.group(1).strip()
+
+
+def release_body(name, notarised=False):
+    """The GitHub release page: the summary, what's new, the downloads, how to install."""
+    m = manifest_of(name)
+    v = m["version"]
+    knobs = ", ".join(k["label"] for k in m.get("knobs", []))
+    shift = ", ".join(k["label"] for k in m.get("shiftKnobs", []))
+    gate = ("The macOS builds are signed and notarised by Apple." if notarised else
+            "The macOS builds are not notarised by Apple yet: if macOS blocks them after the download, `INSTALL.txt` in the zip shows the one-line fix.")
+    return "\n".join([
+        summary(m),
+        "",
+        "### What's new",
+        "",
+        notes(name),
+        "",
+        "### Downloads",
+        "",
+        "| File | For |",
+        "|---|---|",
+        "| `Auxiox-%s-%s-mpc.zip` | Akai MPC standalone hardware (MPC OS 3.10.1 or later) and the MPC Sample as a Knob FX (firmware 1.4.0 or later) |" % (name, v),
+        "| `Auxiox-%s-%s-macos.zip` | macOS 12 or later, Apple Silicon or Intel: VST3, AU and a standalone app |" % (name, v),
+        "",
+        "### Install",
+        "",
+        "- **MPC:** turn on *Preferences → Enhancements (Beta) → Enable Enhancements* and *External Plugin Support*. Unzip, copy the "
+        "`Auxiox - VST - %s` folder into a folder named `VST2 Plugins` at the top of a drive, and restart the MPC: the plugin is under "
+        "External Plugins." % name,
+        "- **MPC Sample:** turn on *MIDI Config → Dev Enhancements (Beta) → Custom Plug-In Support*, copy the same folder into `VST2 Plugins` "
+        "on the microSD card (SD Card Access mode), and pick it at the bottom of the FX list. Knobs: %s; with SHIFT: %s." % (knobs, shift),
+        "- **macOS:** copy `Auxiox %s.vst3` into `~/Library/Audio/Plug-Ins/VST3/` and `Auxiox %s.component` into "
+        "`~/Library/Audio/Plug-Ins/Components/`, then rescan plug-ins in your DAW. %s" % (name, name, gate),
+        "",
+        "The desktop and MPC builds give the same audio: every release is null-tested against the MPC build before it is published. "
+        "Source code: MIT. Desktop builds: AGPLv3 (built with JUCE). Checksums: `SHA256SUMS.txt`; machine-readable record: `release.json`.",
+    ])
 
 
 def sha256(path):
@@ -86,7 +133,7 @@ def write_manifest(name, tag, repo, folder):
         "version": m["version"],
         "tag": tag,
         "date": datetime.date.today().isoformat(),
-        "summary": m.get("description", ""),
+        "summary": summary(m),
         "notes": notes(name),
         "license": {"source": "MIT", "desktopBinaries": "AGPL-3.0 (built with JUCE)", "mpcBinaries": "MIT"},
         "source": "https://github.com/%s" % repo,
@@ -120,6 +167,8 @@ def main(argv):
         print(m.group(1))
     elif cmd == "notes" and len(args) == 1:
         print(notes(args[0]))
+    elif cmd == "body" and len(args) in (1, 2):
+        print(release_body(args[0], notarised="--notarised" in args[1:]))
     elif cmd == "manifest" and len(args) == 4:
         write_manifest(*args)
     else:

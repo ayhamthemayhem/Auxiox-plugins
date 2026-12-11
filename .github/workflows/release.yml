@@ -191,6 +191,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAMES: ${{ needs.plan.outputs.names }}
           REPO: ${{ github.repository }}
+          NOTARISED: ${{ secrets.APPLE_ID != '' && secrets.MACOS_SIGN_IDENTITY != '' }}
         run: |
           for P in $NAMES; do
             V=$(python3 tools/release/suite.py version "$P")
@@ -202,6 +203,7 @@ jobs:
             mkdir -p "out/$P"
             cp dist/Auxiox-"$P"-"$V"-*.zip "out/$P/"
             python3 tools/release/suite.py manifest "$P" "$TAG" "$REPO" "out/$P"
-            python3 tools/release/suite.py notes "$P" > "out/$P.notes.md"
+            if [ "$NOTARISED" = true ]; then FLAG=--notarised; else FLAG=; fi
+            python3 tools/release/suite.py body "$P" $FLAG > "out/$P.notes.md"
             gh release create "$TAG" out/"$P"/* --title "Auxiox $P $V" --notes-file "out/$P.notes.md" --target "$GITHUB_SHA"
           done

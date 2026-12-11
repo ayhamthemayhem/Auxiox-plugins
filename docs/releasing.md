@@ -8,7 +8,7 @@ A release is one plugin at one version, tagged `<Plugin>-v<version>` (`Athanor-v
 
 ### Cutting a release
 
-1. Bump the version in `plugin.json` and `info.version`, and add the changelog entry to the plugin's README (`- **<version> (<date>):** …`, under Status). The entry becomes the release notes.
+1. Bump the version in `plugin.json` and `info.version`, add the changelog entry to the plugin's README (`- **<version> (<date>):** …`, under Status: the development log), and write the **release notes** for players under `## Release notes` → `### <version>` in the same README. The release refuses a version without release notes.
 2. Run the tests locally (`tools/check_all.sh`; in `desktop/`, `ctest --preset mac`) and commit.
 3. Tag and push: `git tag Athanor-v1.4.2 && git push origin Athanor-v1.4.2`.
 
@@ -22,7 +22,7 @@ The tag starts [`.github/workflows/release.yml`](../.github/workflows/release.ym
 | `mpc` | macOS | Checks out the MPC Plugin SDK (pinned: `SDK_REF`) with this repository as its `plugins/`, installs the pinned cross-compiler, then [`tools/release/build_mpc.sh`](../tools/release/build_mpc.sh): `tools/check_all.sh` (native + 32-bit + 64-bit ARM builds, the SDK's host simulator, every acceptance and module test) and the SDK's packager |
 | `desktop-macos` | macOS | [`tools/release/build_desktop_macos.sh`](../tools/release/build_desktop_macos.sh): the universal desktop build, the MPC reference renders, every desktop test (the cores, the editor self-test, the null test of each VST3 against the references), signing, the zip |
 | `desktop-windows` | Windows | Prepared, opt-in, not yet released: the cores' build and test |
-| `release` | Linux | Per plugin: `release.json` and `SHA256SUMS.txt` ([`tools/release/suite.py`](../tools/release/suite.py)), then the GitHub release with the changelog entry as notes. A version that already has a release is skipped |
+| `release` | Linux | Per plugin: `release.json` and `SHA256SUMS.txt` ([`tools/release/suite.py`](../tools/release/suite.py)), then the GitHub release: the plugin's summary, its release notes, the downloads and how to install (`suite.py body`). A version that already has a release is skipped |
 
 Nothing is published if a test fails. The module tests' CPU-time budgets are calibrated on a maintainer's Mac; on GitHub's shared machines they are reported, not enforced (`AUXIOX_CPU_ADVISORY`, see `AuxioxModules/tests/cpu_budget.h`), so run `tools/check_all.sh` locally before a release. The same scripts run on a Mac: `tools/release/build_mpc.sh dist Athanor` and `tools/release/build_desktop_macos.sh dist Athanor` (from this folder, inside an SDK checkout) write the same zips into `dist/`.
 
@@ -66,7 +66,7 @@ The machine-readable record of a release. A website or tool lists releases with 
   "tag": "Athanor-v1.4.2",
   "date": "2026-12-11",
   "summary": "Athanor: room, delay and space for the MPC. …",
-  "notes": "**1.4.2 (2026-12-11):** program 4 is now **Tape Echoes** …",
+  "notes": "First public release, and the first for desktop DAWs: … Program 4 is now called Tape Echoes (same settings and sound).",
   "license": { "source": "MIT", "desktopBinaries": "AGPL-3.0 (built with JUCE)", "mpcBinaries": "MIT" },
   "source": "https://github.com/ayhamthemayhem/auxiox-plugins",
   "release": "https://github.com/ayhamthemayhem/auxiox-plugins/releases/tag/Athanor-v1.4.2",
@@ -92,7 +92,7 @@ The machine-readable record of a release. A website or tool lists releases with 
 | `id` | Stable product id, `<vendor>.<product>` in lower case: the key a site groups releases by |
 | `kind` | `effect` or `instrument` (other tools may add their own kinds) |
 | `version`, `tag`, `date` | Semantic version, the git tag, the release date (ISO) |
-| `summary`, `notes` | One paragraph about the product; the changelog entry of this version (Markdown) |
+| `summary`, `notes` | One paragraph about the product; what's new in this version, from the README's release notes (Markdown) |
 | `license` | Licences of the source and of each kind of binary |
 | `assets[]` | One per download: platform key and label, formats, requirements, size in bytes, SHA-256, direct download URL |
 | `mpcSampleKnobs` | Plugin-specific: the MPC Sample's Knob FX labels |

@@ -131,6 +131,14 @@ The modules' parameters follow in chain order, each through its shared binding i
 | 6 | Clean Up | Corrective: 30 Hz low cut at 48 dB, a cut around 250 Hz, an 18 kHz high cut. |
 | 7 | Filter Sweep | The FILTER on, part-way closed, with resonance. |
 
+## Release notes
+
+What changed for players, version by version (the release pages on GitHub carry these notes; the detailed development log is under [Status](#status)).
+
+### 1.4.1
+
+First public release, and the first for desktop DAWs: VST3, AU and a standalone app on macOS, with the MPC's own screens and the same sound as the MPC build.
+
 ## Build and test
 
 ```
