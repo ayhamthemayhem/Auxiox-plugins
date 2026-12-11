@@ -1,0 +1,46 @@
+{
+  "name": "Azoth",
+  "manufacturer": "Auxiox",
+  "version": "1.4.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "ATNf",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Azoth",
+  "knobs": [
+    {
+      "parameter": 4,
+      "label": "Attack"
+    },
+    {
+      "parameter": 8,
+      "label": "Sustain"
+    },
+    {
+      "parameter": 1,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 5,
+      "label": "Att Sens"
+    },
+    {
+      "parameter": 6,
+      "label": "Att Dur"
+    },
+    {
+      "parameter": 10,
+      "label": "Sus Dur"
+    }
+  ],
+  "file32": "VST/azoth-arm32.so",
+  "file64": "VST/azoth-arm64.so",
+  "description": "Azoth: drum punch and character for the MPC. A zero-latency transient shaper, then bass harmonics, an exciter and a clip / limit stage, then the measured MPC2000 / MPC3000 output colour, with a latency-matched dry/wet mix. Part of the Auxiox suite.",
+  "author": "Auxiox",
+  "url": "",
+  "license": "MIT"
+}

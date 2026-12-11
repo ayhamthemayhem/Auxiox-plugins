@@ -1,0 +1,16 @@
+{
+  "plugin": "Calcinator",
+  "version": 1401,
+  "sampleRate": 44100, "block": 128, "bpm": 120, "seconds": 7,
+  "input": {"file": "input.wav", "fnv1a64": "b888d9047c2ad09d"},
+  "programs": [
+    {"index": 0, "name": "Init", "file": "00-init.wav", "peakDbfs": -7.44, "rmsDbfs": -18.78, "finite": true, "fnv1a64": "26b6671167030b2a"},
+    {"index": 1, "name": "Clean Slate", "file": "01-clean-slate.wav", "peakDbfs": -6.62, "rmsDbfs": -19.63, "finite": true, "fnv1a64": "9f225a261015531d"},
+    {"index": 2, "name": "Dusty Vinyl", "file": "02-dusty-vinyl.wav", "peakDbfs": -7.90, "rmsDbfs": -18.80, "finite": true, "fnv1a64": "ac9186c2f5e684f9"},
+    {"index": 3, "name": "Cassette Deck", "file": "03-cassette-deck.wav", "peakDbfs": -9.41, "rmsDbfs": -19.04, "finite": true, "fnv1a64": "ec3534362f77a462"},
+    {"index": 4, "name": "Old 45", "file": "04-old-45.wav", "peakDbfs": -6.03, "rmsDbfs": -18.93, "finite": true, "fnv1a64": "f1c14fc101adec14"},
+    {"index": 5, "name": "Warm Console", "file": "05-warm-console.wav", "peakDbfs": -9.75, "rmsDbfs": -26.09, "finite": true, "fnv1a64": "fe742bc2dcefb33d"},
+    {"index": 6, "name": "Lo-Fi Radio", "file": "06-lo-fi-radio.wav", "peakDbfs": -6.64, "rmsDbfs": -22.29, "finite": true, "fnv1a64": "01aaddadfde64a4f"},
+    {"index": 7, "name": "Crushed Sampler", "file": "07-crushed-sampler.wav", "peakDbfs": -10.29, "rmsDbfs": -24.53, "finite": true, "fnv1a64": "10a3c9ce0cdd484f"}
+  ]
+}

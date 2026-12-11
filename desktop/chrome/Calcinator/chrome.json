@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "width": 1280,
+  "pageHeight": 628,
+  "barHeight": 68,
+  "bar": "keybar.png",
+  "keys": [
+    {
+      "key": "MAIN",
+      "pages": [
+        "MAIN"
+      ],
+      "x": 16,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_0_off.png",
+      "on": "key_0_on.png"
+    },
+    {
+      "key": "DISTORT",
+      "pages": [
+        "DISTORT",
+        "DYNAMICS",
+        "DIST EQ",
+        "OSC",
+        "RANGE"
+      ],
+      "x": 229,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_1_off.png",
+      "on": "key_1_on.png"
+    },
+    {
+      "key": "CONSOLE",
+      "pages": [
+        "CONSOLE",
+        "CONS EQ",
+        "SPLITS"
+      ],
+      "x": 442,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_2_off.png",
+      "on": "key_2_on.png"
+    },
+    {
+      "key": "TAPE",
+      "pages": [
+        "TAPE"
+      ],
+      "x": 655,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_3_off.png",
+      "on": "key_3_on.png"
+    },
+    {
+      "key": "VINYL",
+      "pages": [
+        "VINYL",
+        "PLAYBACK",
+        "PLATTER"
+      ],
+      "x": 868,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_4_off.png",
+      "on": "key_4_on.png"
+    }
+  ],
+  "dot": {
+    "size": 6,
+    "pitch": 10,
+    "centreX": 102,
+    "y": 34,
+    "off": "dot_off.png",
+    "on": "dot_on.png"
+  },
+  "colours": {
+    "ink": "ff190f0e",
+    "accent": "fffa562c",
+    "accentLight": "ffffbeb8",
+    "text": "fff4ecdb",
+    "muted": "ffc4b8cc",
+    "dim": "ffa4989f",
+    "well": "ff120b0b"
+  }
+}

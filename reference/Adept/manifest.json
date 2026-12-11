@@ -1,0 +1,16 @@
+{
+  "plugin": "Adept",
+  "version": 1401,
+  "sampleRate": 44100, "block": 128, "bpm": 120, "seconds": 7,
+  "input": {"file": "input.wav", "fnv1a64": "b888d9047c2ad09d"},
+  "programs": [
+    {"index": 0, "name": "Init", "file": "00-init.wav", "peakDbfs": -6.62, "rmsDbfs": -19.63, "finite": true, "fnv1a64": "9f5dbc1f4fa2009d"},
+    {"index": 1, "name": "Clean Slate", "file": "01-clean-slate.wav", "peakDbfs": -6.62, "rmsDbfs": -19.63, "finite": true, "fnv1a64": "9f5dbc1f4fa2009d"},
+    {"index": 2, "name": "Master Glue", "file": "02-master-glue.wav", "peakDbfs": -2.76, "rmsDbfs": -17.87, "finite": true, "fnv1a64": "d6901005cc0a475b"},
+    {"index": 3, "name": "Loud And Clear", "file": "03-loud-and-clear.wav", "peakDbfs": -0.67, "rmsDbfs": -14.36, "finite": true, "fnv1a64": "4fe4bc37a06ae35a"},
+    {"index": 4, "name": "Warm Tilt", "file": "04-warm-tilt.wav", "peakDbfs": -7.19, "rmsDbfs": -19.26, "finite": true, "fnv1a64": "01e4f74096aeba15"},
+    {"index": 5, "name": "Bright Air", "file": "05-bright-air.wav", "peakDbfs": -5.85, "rmsDbfs": -18.45, "finite": true, "fnv1a64": "8e80c46eee4640cb"},
+    {"index": 6, "name": "Clean Up", "file": "06-clean-up.wav", "peakDbfs": -8.83, "rmsDbfs": -20.33, "finite": true, "fnv1a64": "8865222176ccf9dc"},
+    {"index": 7, "name": "Filter Sweep", "file": "07-filter-sweep.wav", "peakDbfs": -1.85, "rmsDbfs": -18.57, "finite": true, "fnv1a64": "e92dea72a6b6df35"}
+  ]
+}

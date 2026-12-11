@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "width": 1280,
+  "pageHeight": 628,
+  "barHeight": 68,
+  "bar": "keybar.png",
+  "keys": [
+    {
+      "key": "MAIN",
+      "pages": [
+        "MAIN"
+      ],
+      "x": 16,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_0_off.png",
+      "on": "key_0_on.png"
+    },
+    {
+      "key": "SHAPER",
+      "pages": [
+        "SHAPER",
+        "DETECTOR"
+      ],
+      "x": 229,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_1_off.png",
+      "on": "key_1_on.png"
+    },
+    {
+      "key": "HARMONICS",
+      "pages": [
+        "HARMONICS",
+        "EXCITER"
+      ],
+      "x": 442,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_2_off.png",
+      "on": "key_2_on.png"
+    },
+    {
+      "key": "OUTS",
+      "pages": [
+        "OUTS"
+      ],
+      "x": 655,
+      "y": 11,
+      "w": 180,
+      "h": 46,
+      "off": "key_3_off.png",
+      "on": "key_3_on.png"
+    }
+  ],
+  "dot": {
+    "size": 6,
+    "pitch": 10,
+    "centreX": 102,
+    "y": 34,
+    "off": "dot_off.png",
+    "on": "dot_on.png"
+  },
+  "colours": {
+    "ink": "ff0c1410",
+    "accent": "ff3cc48e",
+    "accentLight": "ffc3fedf",
+    "text": "fff4ecdb",
+    "muted": "ffc4b8cc",
+    "dim": "ffa4989f",
+    "well": "ff090e0b"
+  }
+}

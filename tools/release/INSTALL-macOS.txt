@@ -1,0 +1,25 @@
+Auxiox @NAME@ @VERSION@ for macOS
+===================================
+
+@SUMMARY@
+
+What is in this zip
+  Auxiox @NAME@.vst3        the VST3 plug-in (Ableton Live, Bitwig, Cubase, Reaper, Studio One, ...)
+  Auxiox @NAME@.component   the Audio Unit (Logic Pro, GarageBand, Ableton Live, ...)
+  Auxiox @NAME@.app         a standalone app, no DAW needed
+Requires macOS 12 or later, on Apple Silicon or Intel.
+
+Install
+  1. Copy "Auxiox @NAME@.vst3" into ~/Library/Audio/Plug-Ins/VST3/
+     (in Finder: Go > Go to Folder..., type ~/Library/Audio/Plug-Ins/ ; create the VST3 folder if it is missing).
+  2. Copy "Auxiox @NAME@.component" into ~/Library/Audio/Plug-Ins/Components/
+  3. In your DAW, rescan plug-ins (Ableton Live: Settings > Plug-Ins > Rescan, with "Use VST3 Plug-In System
+     Folders" and "Use Audio Units v2" on). It appears as "@NAME@" by Auxiox.
+
+@GATEKEEPER@
+The same plug-in runs on Akai MPC standalone hardware with the same sound: see the release page for the MPC zip.
+
+Licence
+  The source code is MIT. These desktop builds use JUCE and are distributed under the GNU Affero General
+  Public License v3 (LICENSES/AGPL-3.0.txt); the complete source is at @SOURCE@
+  Akai Professional and MPC are trademarks of inMusic Brands. Auxiox is not affiliated with inMusic.

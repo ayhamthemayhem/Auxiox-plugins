@@ -1,0 +1,46 @@
+{
+  "name": "Athanor",
+  "manufacturer": "Auxiox",
+  "version": "1.4.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "A6WC",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Athanor",
+  "knobs": [
+    {
+      "parameter": 4,
+      "label": "Time"
+    },
+    {
+      "parameter": 8,
+      "label": "Fbk"
+    },
+    {
+      "parameter": 1,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 38,
+      "label": "Decay"
+    },
+    {
+      "parameter": 37,
+      "label": "PreDly"
+    },
+    {
+      "parameter": 42,
+      "label": "Damp"
+    }
+  ],
+  "file32": "VST/athanor-arm32.so",
+  "file64": "VST/athanor-arm64.so",
+  "description": "Athanor: room, delay and space for the MPC. A tape slap and a tape delay (two lines on one tape engine, the delay with ping-pong) feeding a vintage-style plate reverb. Part of the Auxiox suite.",
+  "author": "Auxiox",
+  "url": "",
+  "license": "MIT"
+}

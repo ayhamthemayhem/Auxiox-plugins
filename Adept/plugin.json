@@ -1,0 +1,46 @@
+{
+  "name": "Adept",
+  "manufacturer": "Auxiox",
+  "version": "1.4.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "AtDh",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Adept",
+  "knobs": [
+    {
+      "parameter": 8,
+      "label": "Low"
+    },
+    {
+      "parameter": 19,
+      "label": "High"
+    },
+    {
+      "parameter": 0,
+      "label": "Output"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 13,
+      "label": "Mid"
+    },
+    {
+      "parameter": 69,
+      "label": "Drive"
+    },
+    {
+      "parameter": 70,
+      "label": "Ceiling"
+    }
+  ],
+  "file32": "VST/adept-arm32.so",
+  "file64": "VST/adept-arm64.so",
+  "description": "Adept: EQ and master for the MPC. A one-knob filter, a seven-band EQ, a VCA bus compressor, a five-band harmonic enhancer and a look-ahead limiter, in mastering order. Part of the Auxiox suite.",
+  "author": "Auxiox",
+  "url": "",
+  "license": "MIT"
+}

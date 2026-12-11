@@ -1,0 +1,16 @@
+{
+  "plugin": "Azoth",
+  "version": 1401,
+  "sampleRate": 44100, "block": 128, "bpm": 120, "seconds": 7,
+  "input": {"file": "input.wav", "fnv1a64": "b888d9047c2ad09d"},
+  "programs": [
+    {"index": 0, "name": "Init", "file": "00-init.wav", "peakDbfs": -6.62, "rmsDbfs": -19.63, "finite": true, "fnv1a64": "32396a8694824a9d"},
+    {"index": 1, "name": "Drum Punch", "file": "01-drum-punch.wav", "peakDbfs": -1.33, "rmsDbfs": -22.49, "finite": true, "fnv1a64": "4d9f37005b04bb2d"},
+    {"index": 2, "name": "Snare Crack", "file": "02-snare-crack.wav", "peakDbfs": -0.22, "rmsDbfs": -26.50, "finite": true, "fnv1a64": "bcae20f23be73b28"},
+    {"index": 3, "name": "Tight Kick", "file": "03-tight-kick.wav", "peakDbfs": -1.22, "rmsDbfs": -19.52, "finite": true, "fnv1a64": "f7cd000ba517814b"},
+    {"index": 4, "name": "Soft Hits", "file": "04-soft-hits.wav", "peakDbfs": -9.99, "rmsDbfs": -22.26, "finite": true, "fnv1a64": "bd8cb0842852fbff"},
+    {"index": 5, "name": "Harmonic Kick", "file": "05-harmonic-kick.wav", "peakDbfs": -6.84, "rmsDbfs": -20.40, "finite": true, "fnv1a64": "5ef85ff371f28ab4"},
+    {"index": 6, "name": "Parallel Smash", "file": "06-parallel-smash.wav", "peakDbfs": -3.27, "rmsDbfs": -20.83, "finite": true, "fnv1a64": "88ea2ec0341bdf54"},
+    {"index": 7, "name": "Full Chain", "file": "07-full-chain.wav", "peakDbfs": -0.06, "rmsDbfs": -9.69, "finite": true, "fnv1a64": "2064c0bbbcbfd636"}
+  ]
+}

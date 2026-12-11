@@ -1,0 +1,46 @@
+{
+  "name": "Calcinator",
+  "manufacturer": "Auxiox",
+  "version": "1.4.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "AIca",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Calcinator",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Amount"
+    },
+    {
+      "parameter": 97,
+      "label": "Crackle"
+    },
+    {
+      "parameter": 2,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 100,
+      "label": "Wow"
+    },
+    {
+      "parameter": 84,
+      "label": "Flux"
+    },
+    {
+      "parameter": 86,
+      "label": "Hiss"
+    }
+  ],
+  "file32": "VST/calcinator-arm32.so",
+  "file64": "VST/calcinator-arm64.so",
+  "description": "Calcinator: retro colour for the MPC. The path a sound took through old equipment: a character distortion, a console saturator with a multiband compander, a tape machine and a record, each with its own amount and one AMOUNT over all of them. Part of the Auxiox suite.",
+  "author": "Auxiox",
+  "url": "",
+  "license": "MIT"
+}
